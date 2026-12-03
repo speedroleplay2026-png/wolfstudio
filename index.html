@@ -3,201 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WOLFSTUDIO – Studio + Engine</title>
-<meta name="description" content="WOLFSTUDIO: Level bauen, sofort anspielen, als eigenes Spiel exportieren. Kostenlos für Windows, mit automatischen Updates.">
+<title>WolfStudio Engine – Studio + Engine</title>
+<meta name="description" content="WolfStudio Engine: Level bauen, sofort anspielen, als eigenes Spiel exportieren. Kostenlos für Windows, mit automatischen Updates.">
 <!-- GitHub repository (OWNER/NAME) whose Releases host the downloads (ADR-0038).
      Empty = not published yet: the download button stays disabled. -->
 <meta name="wolf-repo" content="speedroleplay2026-png/wolfstudio">
+<!-- Look of the WolfStudio main site (wolfstudio-gamestechnologie.com): its colours,
+     fonts and mark, so the download page reads as part of the same brand. -->
+<link rel="icon" href="https://wolfstudio-gamestechnologie.com/assets/studio/wolfstudio-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #141414;
-    --panel: #1d1d1d;
-    --panel-2: #252525;
-    --line: #2f2f2f;
-    --text: #ececec;
-    --muted: #a3a3a3;
-    --accent: #ffaa28;      /* the studio's selection colour */
-    --accent-ink: #1a1206;
-    --ok: #78dc82;
-    --radius: 10px;
-    --max: 1120px;
+    --ink: #07080c;
+    --card: #12131c;
+    --muted: #161826;
+    --line: #ffffff17;
+    --line-2: #ffffff24;
+    --text: #fff;
+    --text-2: #9a9fba;
+    --ember: #ff2d47;
+    --ember-2: #c90f2b;
+    --glow: 0 0 60px rgba(255, 45, 71, .35);
+    --gradient: linear-gradient(135deg, #ff3b3f, #b4122c);
+    --radius: 16px;
+    --max: 1240px;
     --gutter: 16px;
+    --display: "Unbounded", "Manrope", system-ui, sans-serif;
+    --body: "Manrope", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  a { color: var(--accent); }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.6 var(--body); overflow-x: hidden; }
+  a { color: inherit; }
+  img { max-width: 100%; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  @media (min-width: 900px) { :root { --gutter: 32px; } }
 
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(20, 20, 20, .88);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+  /* Ticker + header */
+  .ticker { border-bottom: 1px solid var(--line); font: 500 10px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--text-2); }
+  .ticker .wrap { display: flex; justify-content: space-between; align-items: center; height: 30px; gap: 16px; }
+  .ticker .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ember); margin-right: 10px; box-shadow: 0 0 10px var(--ember); }
+  .ticker a { color: var(--text); text-decoration: none; white-space: nowrap; }
+  header { position: sticky; top: 0; z-index: 20; background: rgba(7, 8, 12, .78); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 24px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; }
+  .brand b { display: block; font: 800 15px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+  .brand b span { color: var(--ember); }
+  .brand small { display: block; margin-top: 4px; font: 500 8.5px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--text-2); }
+  nav { margin: 0 auto; display: flex; gap: 4px; }
+  nav a { font: 600 13px/1 var(--body); text-decoration: none; padding: 10px 14px; border-radius: 999px; color: var(--text-2); }
+  nav a:hover, nav a:focus-visible { color: var(--text); background: rgba(255, 255, 255, .05); }
+  nav a.on { color: var(--text); background: rgba(255, 255, 255, .07); }
+  nav a.on::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ember); margin-right: 8px; vertical-align: 2px; }
+  .pill-white { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border-radius: 999px; background: #fff; color: var(--ink); font: 700 12px/1 var(--body); text-decoration: none; white-space: nowrap; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font: 700 14.5px/1.1 var(--body); text-decoration: none; border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .btn-red { background: var(--gradient); color: #fff; box-shadow: 0 10px 30px -8px rgba(255, 45, 71, .6); }
+  .btn-red:hover { transform: translateY(-1px); box-shadow: var(--glow); }
+  .btn-glass { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .14); color: #fff; }
+  .btn-glass:hover { background: rgba(255, 255, 255, .1); }
+  .btn:focus-visible, .pill-white:focus-visible, nav a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+  .btn[aria-disabled="true"] { background: var(--muted); color: var(--text-2); box-shadow: none; pointer-events: none; }
+
+  /* Labels + headlines */
+  .label { display: flex; align-items: center; gap: 14px; font: 500 11px/1 var(--mono); letter-spacing: .26em; text-transform: uppercase; color: var(--text-2); margin: 0 0 22px; }
+  .label .n { color: var(--ember); }
+  .label .rule { width: 48px; height: 1px; background: var(--ember); }
+  .display { font: 800 clamp(34px, 6.2vw, 76px)/.98 var(--display); letter-spacing: -.035em; text-transform: uppercase; margin: 0 0 22px; }
+  .display em, .h2 em { font-style: normal; color: var(--ember); text-shadow: var(--glow); }
+  .h2 { font: 800 clamp(28px, 4.6vw, 58px)/1 var(--display); letter-spacing: -.03em; text-transform: uppercase; margin: 0 0 16px; }
+  .lead { color: var(--text-2); font-size: 17px; max-width: 34em; margin: 0 0 30px; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 75% 10%, rgba(255, 45, 71, .22), transparent 60%), radial-gradient(ellipse 60% 50% at 0% 100%, rgba(195, 203, 255, .06), transparent 60%); }
+  .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; padding: 72px 0 150px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .meta { margin-top: 18px; font: 500 11px/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+  .meta strong { color: #fff; font-weight: 500; }
+  .frame { position: relative; border-radius: var(--radius); padding: 8px; background: rgba(18, 20, 30, .62); border: 1px solid var(--line-2); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8), var(--glow); }
+  .frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .release-card { position: absolute; right: -10px; bottom: -34px; display: flex; align-items: center; gap: 16px; padding: 14px 16px 14px 20px; border-radius: 14px; background: rgba(18, 20, 30, .92); border: 1px solid var(--line-2); backdrop-filter: blur(10px); text-decoration: none; }
+  .release-card small { display: block; font: 500 10px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ember); margin-bottom: 6px; }
+  .release-card b { font: 700 15px/1.2 var(--body); }
+  .release-card .go { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; flex: none; }
+  .release-card .go svg { width: 16px; height: 16px; }
+  .bigword { position: absolute; z-index: 1; left: 50%; bottom: -0.16em; transform: translateX(-50%); font: 800 clamp(44px, 11.2vw, 168px)/1 var(--display); letter-spacing: -.05em; white-space: nowrap; background: linear-gradient(90deg, #ff2d47 0%, #c90f2b 38%, #ffffff 62%, rgba(255, 255, 255, .25) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .16; pointer-events: none; user-select: none; }
+  .steps-row { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0 0 26px; font: 500 10.5px/1.3 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--text-2); }
+  .steps-row b { color: var(--ember); font-weight: 500; margin-right: 10px; }
+
+  /* Marquee */
+  .marquee { border-block: 1px solid var(--line); overflow: hidden; background: rgba(255, 255, 255, .015); }
+  .marquee-track { display: flex; width: max-content; gap: 48px; padding: 22px 0; animation: run 38s linear infinite; }
+  .marquee span { font: 800 clamp(22px, 3vw, 34px)/1 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .2); white-space: nowrap; display: flex; align-items: center; gap: 48px; }
+  .marquee span::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 12px var(--ember); }
+  @keyframes run { to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { padding: 100px 0; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 44px; }
+  .head p { color: var(--text-2); margin: 0; max-width: 30em; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: 0 10px 40px -10px rgba(0, 0, 0, .6); transition: border-color .2s ease, transform .2s ease; }
+  .card:hover { border-color: rgba(255, 45, 71, .45); transform: translateY(-2px); }
+  .card .no { position: absolute; top: 24px; right: 24px; font: 500 11px/1 var(--mono); letter-spacing: .2em; color: var(--text-2); }
+  .card .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 45, 71, .12); color: var(--ember); margin-bottom: 20px; }
+  .card .ico svg { width: 22px; height: 22px; }
+  .card h3 { font: 700 16px/1.25 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 0 0 10px; }
+  .card p { color: var(--text-2); font-size: 15px; margin: 0; }
+
+  .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .checks li { padding: 16px 18px 16px 48px; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: #d9dcec; font-size: 15px; }
+  .checks li::before { content: ""; position: absolute; left: 20px; top: 22px; width: 11px; height: 6px; border-left: 2px solid var(--ember); border-bottom: 2px solid var(--ember); transform: rotate(-45deg); }
+  code { font: 500 .88em var(--mono); background: var(--muted); border: 1px solid var(--line); padding: 1px 7px; border-radius: 6px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stats.two { grid-template-columns: 1fr 1fr; }
+  .stat code { word-break: break-all; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-left: 2px solid var(--ember); border-radius: 4px 12px 12px 4px; padding: 20px 22px; }
+  .stat small { display: block; font: 500 10px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--text-2); margin-bottom: 10px; }
+  .stat b { font: 700 16px/1.35 var(--body); }
+  .stat span { display: block; color: var(--text-2); font-size: 14px; margin-top: 8px; }
+  .note { margin-top: 20px; padding: 18px 22px; border-radius: 12px; background: rgba(255, 45, 71, .07); border: 1px solid rgba(255, 45, 71, .28); color: #d9dcec; font-size: 15px; }
+  .note b { color: #fff; }
+
+  .req { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .notes { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .notes small { display: block; font: 500 10px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ember); margin-bottom: 14px; }
+  .notes div { white-space: pre-line; color: #d9dcec; font-size: 15px; }
+
+  .cta { position: relative; overflow: hidden; border-radius: 24px; padding: 64px 48px; background: radial-gradient(ellipse 70% 120% at 100% 0%, rgba(255, 45, 71, .35), transparent 60%), var(--card); border: 1px solid var(--line-2); display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+  .cta .h2 { margin: 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 48px; color: var(--text-2); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  footer nav { margin: 0; flex-wrap: wrap; }
+  footer nav a { padding: 6px 10px; font-weight: 500; }
+  footer .fine { width: 100%; font: 500 10px/1.6 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #6c7090; }
+
+  @media (max-width: 1000px) {
+    nav.main { display: none; }
+    .hero-grid, .split { grid-template-columns: 1fr; }
+    .hero-grid { padding: 48px 0 130px; }
+    .cards, .stats { grid-template-columns: 1fr 1fr; }
+    .head { flex-direction: column; align-items: flex-start; }
+    .release-card { right: 12px; }
   }
-  .bar { display: flex; align-items: center; gap: 24px; height: 56px; }
-  .logo { font-weight: 800; letter-spacing: .08em; color: var(--text); text-decoration: none; }
-  .logo span { color: var(--accent); }
-  nav { margin-left: auto; display: flex; gap: 20px; }
-  nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
-  nav a:hover, nav a:focus-visible { color: var(--text); }
-
-  .hero { padding: 64px 0 40px; display: grid; gap: 40px; grid-template-columns: 1fr 1.25fr; align-items: center; }
-  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 12px; }
-  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -.02em; }
-  .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 34em; }
-  .shot { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
-
-  .download { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--accent); color: var(--accent-ink);
-    font-weight: 700; font-size: 17px; text-decoration: none;
-    padding: 14px 22px; border-radius: 8px; border: 0;
-    transition: transform .12s ease, box-shadow .12s ease;
-  }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(255, 170, 40, .25); }
-  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  .btn[aria-disabled="true"] { background: var(--panel-2); color: var(--muted); pointer-events: none; }
-  .btn svg { width: 20px; height: 20px; }
-  .meta { color: var(--muted); font-size: 14px; }
-  .meta strong { color: var(--text); font-weight: 600; }
-
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.01em; }
-  .sub { color: var(--muted); margin: 0 0 32px; }
-
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-  .card h3 { margin: 0 0 6px; font-size: 17px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .card .ico { width: 28px; height: 28px; color: var(--accent); margin-bottom: 10px; }
-
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .checks li { padding-left: 28px; position: relative; }
-  .checks li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 12px; height: 7px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); }
-
-  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .steps li { counter-increment: step; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-  .steps li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; margin-bottom: 10px; }
-  .steps strong { display: block; margin-bottom: 4px; }
-  .steps span { color: var(--muted); font-size: 15px; }
-  .note { margin-top: 16px; background: var(--panel-2); border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: 0 8px 8px 0; color: var(--muted); font-size: 15px; }
-  .note strong { color: var(--text); }
-
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 500; width: 38%; padding-right: 16px; }
-  code { background: var(--panel-2); padding: 1px 6px; border-radius: 4px; font-size: .92em; }
-
-  .notes-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; white-space: pre-line; color: var(--muted); font-size: 15px; }
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
-
-  @media (max-width: 900px) {
-    .hero, .split { grid-template-columns: 1fr; }
-    .hero { padding-top: 40px; }
-    .features, .steps { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 600px) {
-    nav { display: none; }
-    .features, .steps { grid-template-columns: 1fr; }
-    .btn { width: 100%; justify-content: center; }
-    th { width: auto; }
+  @media (max-width: 640px) {
+    .ticker .right { display: none; }
+    .bar { height: 60px; }
+    .brand small { display: none; }
+    .cards, .stats, .stats.two, .req { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+    .actions .btn { width: 100%; }
+    .release-card { position: static; margin-top: 12px; }
+    .frame { padding: 6px; }
+    section { padding: 72px 0; }
+    .cta { padding: 40px 22px; flex-direction: column; align-items: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .btn { transition: none; }
+    .marquee-track { animation: none; }
+    .btn, .card { transition: none; }
   }
 </style>
 </head>
 <body>
+<div class="ticker">
+  <div class="wrap">
+    <span><span class="dot"></span>Studio + Engine · Windows 10/11 · Automatische Updates</span>
+    <a class="right" href="https://wolfstudio-gamestechnologie.com/">WolfStudio Hauptseite →</a>
+  </div>
+</div>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#">WOLF<span>STUDIO</span></a>
-    <nav aria-label="Seitenbereiche">
+    <a class="brand" href="#top" aria-label="WolfStudio Engine, nach oben">
+      <img src="https://wolfstudio-gamestechnologie.com/assets/studio/wolfstudio-mark.webp" width="36" height="36" alt="">
+      <span><b>Wolf<span>Studio</span></b><small>Engine &amp; Studio</small></span>
+    </a>
+    <nav class="main" aria-label="Seitenbereiche">
+      <a class="on" href="#top">Start</a>
       <a href="#funktionen">Funktionen</a>
+      <a href="#updates">Updates</a>
       <a href="#installieren">Installieren</a>
       <a href="#anforderungen">Anforderungen</a>
     </nav>
+    <a class="pill-white" href="#download" data-download>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+      Download
+    </a>
   </div>
 </header>
 
-<main>
-  <div class="wrap hero">
-    <div>
-      <p class="eyebrow">Studio + Engine für Windows</p>
-      <h1>Baue deine eigenen 3D-Spiele.</h1>
-      <p class="lead">Level zusammenstellen, mit einem Klick anspielen und als eigenes Spiel exportieren. Missionen entstehen aus fertigen Bausteinen, ganz ohne Code.</p>
-      <div class="download" id="download">
-        <a class="btn" id="dl" href="#" aria-disabled="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
-          <span id="dl-label">Download wird vorbereitet</span>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="label"><span class="n">★ 2026</span><span class="rule"></span>Studio + Engine</p>
+        <h1 class="display">Baue deine<br><em>eigenen Games</em></h1>
+        <p class="lead">Level zusammenstellen, mit einem Klick anspielen und als eigenes Spiel exportieren. Missionen entstehen aus fertigen Bausteinen, ganz ohne Code.</p>
+        <div class="actions" id="download">
+          <a class="btn btn-red" id="dl" href="#" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+            <span id="dl-label">Download wird vorbereitet</span>
+          </a>
+          <a class="btn btn-glass" href="#funktionen">Funktionen ansehen
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <p class="meta" id="dl-meta">Kostenlos · Windows 10/11 · aktualisiert sich automatisch</p>
+      </div>
+      <div class="frame">
+        <img src="studio-play.png" width="1280" height="720"
+             alt="WolfStudio im Play-Modus: Spielfigur vor dem Zielring, daneben ein Auto, oben die Missionsaufgabe und die Zeit">
+        <a class="release-card" href="#anforderungen">
+          <span><small>Aktuelle Version</small><b id="card-version">WolfStudio Engine</b></span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
         </a>
-        <span class="meta" id="dl-meta">Kostenlos · Windows 10/11 · aktualisiert sich automatisch</span>
       </div>
     </div>
-    <img class="shot" src="studio-play.png" width="1280" height="720"
-         alt="WOLFSTUDIO im Play-Modus: Spielfigur vor dem Zielring, daneben ein Auto, oben die Missionsaufgabe und die Zeit">
+    <div class="bigword" aria-hidden="true">WOLFSTUDIO</div>
+    <div class="wrap steps-row">
+      <span><b>01</b>Level-Editor</span>
+      <span><b>02</b>Play-Modus</span>
+      <span><b>03</b>Export als .exe</span>
+      <span><b>04</b>Auto-Updates</span>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Rust Engine</span><span>Level-Editor</span><span>Lua Scripting</span><span>Figur &amp; Auto</span><span>Export als .exe</span><span>Auto-Updates</span>
+      <span>Rust Engine</span><span>Level-Editor</span><span>Lua Scripting</span><span>Figur &amp; Auto</span><span>Export als .exe</span><span>Auto-Updates</span>
+    </div>
   </div>
 
   <section id="funktionen">
     <div class="wrap">
-      <h2>Was du damit machen kannst</h2>
-      <p class="sub">Alles, was du für kleine Lauf- und Fahrmissionen brauchst, in einem Programm.</p>
-      <div class="features">
-        <div class="card">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg>
+      <div class="head">
+        <div>
+          <p class="label"><span class="n">01</span><span class="rule"></span>Was drin ist</p>
+          <h2 class="h2">Alles für dein<br><em>erstes Game</em></h2>
+        </div>
+        <p>Alles, was du für kleine Lauf- und Fahrmissionen brauchst, in einem Programm.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="no">01</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg></div>
           <h3>Level-Editor</h3>
           <p>Objekte setzen, verschieben, drehen und skalieren. Eigene glTF-Modelle per Drag-and-drop, mit Rückgängig.</p>
-        </div>
-        <div class="card">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+        </article>
+        <article class="card"><span class="no">02</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></div>
           <h3>Sofort spielen</h3>
           <p>Ein Klick auf Play, und du läufst durch dein Level, ab dem Spielerstart, den du selbst setzt.</p>
-        </div>
-        <div class="card">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 16h14l-2-6H7z M7 16v2 M17 16v2 M8 10l1.5-4h5L16 10"/></svg>
-          <h3>Figur und Auto</h3>
+        </article>
+        <article class="card"><span class="no">03</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h14l-2-6H7z M7 16v2 M17 16v2 M8 10l1.5-4h5L16 10"/></svg></div>
+          <h3>Figur &amp; Auto</h3>
           <p>Laufen, rennen, springen, mit E ins Auto steigen. Mit Physik, Tastatur oder Gamepad.</p>
-        </div>
-        <div class="card">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M13 7h4a2 2 0 0 1 2 2v2 M11 17H7a2 2 0 0 1-2-2v-2"/></svg>
+        </article>
+        <article class="card"><span class="no">04</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M13 7h4a2 2 0 0 1 2 2v2 M11 17H7a2 2 0 0 1-2-2v-2"/></svg></div>
           <h3>Bausteine ohne Code</h3>
           <p>Ziel, Hinweis, Patrouille, Drehen, Schweben: an ein Objekt hängen, Werte im Inspector einstellen.</p>
-        </div>
-        <div class="card">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 7-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16"/></svg>
+        </article>
+        <article class="card"><span class="no">05</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16"/></svg></div>
           <h3>Eigene Logik mit Lua</h3>
           <p>Wer mehr will, schreibt kleine Lua-Scripts. Die Scripts laufen im Studio und im fertigen Spiel gleich.</p>
-        </div>
-        <div class="card">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3h7v7 M21 3l-9 9 M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+        </article>
+        <article class="card"><span class="no">06</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7 M21 3l-9 9 M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg></div>
           <h3>Als Spiel exportieren</h3>
           <p>„Export game…“ erzeugt ein eigenständiges Spiel mit eigener .exe, das ohne Studio auf anderen PCs startet.</p>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="updates">
     <div class="wrap split">
-      <img class="shot" src="studio-inspector.png" width="1280" height="720" loading="lazy"
-           alt="Der Inspector des Studios mit den Feldern des Ziel-Bausteins: Radius, Aufgabe, Text am Ziel, nur mit dem Auto, Zeit anzeigen">
+      <div class="frame">
+        <img src="studio-inspector.png" width="1280" height="720" loading="lazy"
+             alt="Der Inspector des Studios mit den Feldern des Ziel-Bausteins: Radius, Aufgabe, Text am Ziel, nur mit dem Auto, Zeit anzeigen">
+      </div>
       <div>
-        <h2>Immer die neueste Version</h2>
-        <p class="sub">WOLFSTUDIO kümmert sich selbst um Updates.</p>
+        <p class="label"><span class="n">02</span><span class="rule"></span>Automatische Updates</p>
+        <h2 class="h2">Immer die<br><em>neueste Version</em></h2>
         <ul class="checks">
-          <li>Beim Start schaut das Studio, ob es eine neue Version gibt, und lädt sie im Hintergrund.</li>
-          <li>Ist das Update fertig, fragt es: <em>Restart now</em> oder später. Sonst startet die neue Version beim nächsten Mal.</li>
+          <li>Beim Start schaut das Studio nach einer neuen Version und lädt sie im Hintergrund.</li>
+          <li>Ist das Update fertig, fragt es: <b>Restart now</b> oder später. Sonst startet die neue Version beim nächsten Mal.</li>
           <li>Geladen werden nur Dateien, die sich geändert haben.</li>
-          <li>Jedes Update ist digital signiert. Was nicht vom WOLFSTUDIO-Schlüssel stammt, wird nicht installiert.</li>
+          <li>Jedes Update ist digital signiert. Was nicht vom WolfStudio-Schlüssel stammt, wird nicht installiert.</li>
           <li>Deine Projekte liegen in <code>Dokumente\WOLFSTUDIO</code>. Updates fassen sie nie an.</li>
         </ul>
       </div>
@@ -206,41 +311,74 @@
 
   <section id="installieren">
     <div class="wrap">
-      <h2>So installierst du WOLFSTUDIO</h2>
-      <p class="sub">Keine Administratorrechte nötig. Das Setup lädt die aktuelle Version direkt herunter.</p>
-      <ol class="steps">
-        <li><strong>Setup laden</strong><span>Klick oben auf den Download-Button und speichere <code>WOLFSTUDIO-Setup.exe</code>.</span></li>
-        <li><strong>Setup starten</strong><span>Doppelklick auf die Datei. Es lädt rund 22 MB und legt Verknüpfungen im Startmenü und auf dem Desktop an.</span></li>
-        <li><strong>Loslegen</strong><span>Das Studio öffnet sich mit einer Beispielmission. Drück auf ▶ Play.</span></li>
-      </ol>
-      <p class="note"><strong>Windows-Hinweis:</strong> Beim ersten Start kann „Der Computer wurde durch Windows geschützt“ erscheinen, weil WOLFSTUDIO noch kein kostenpflichtiges Code-Zertifikat hat. Klick dann auf <strong>Weitere Informationen</strong> und danach auf <strong>Trotzdem ausführen</strong>.</p>
+      <div class="head">
+        <div>
+          <p class="label"><span class="n">03</span><span class="rule"></span>In drei Schritten</p>
+          <h2 class="h2">So installierst<br><em>du es</em></h2>
+        </div>
+        <p>Keine Administratorrechte nötig. Das Setup lädt die aktuelle Version direkt herunter.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>Schritt 01</small><b>Setup laden</b><span>Klick auf „Für Windows herunterladen“ und speichere <code>WOLFSTUDIO-Setup.exe</code>.</span></div>
+        <div class="stat"><small>Schritt 02</small><b>Setup starten</b><span>Doppelklick. Es lädt rund 22 MB und legt Verknüpfungen im Startmenü und auf dem Desktop an.</span></div>
+        <div class="stat"><small>Schritt 03</small><b>Loslegen</b><span>Das Studio öffnet sich mit einer Beispielmission. Drück auf ▶ Play.</span></div>
+      </div>
+      <p class="note"><b>Windows-Hinweis:</b> Beim ersten Start kann „Der Computer wurde durch Windows geschützt“ erscheinen, weil WolfStudio noch kein kostenpflichtiges Code-Zertifikat hat. Klick dann auf <b>Weitere Informationen</b> und danach auf <b>Trotzdem ausführen</b>.</p>
     </div>
   </section>
 
   <section id="anforderungen">
-    <div class="wrap split">
-      <div>
-        <h2>Anforderungen</h2>
-        <table>
-          <tr><th>System</th><td>Windows 10 oder 11, 64 Bit</td></tr>
-          <tr><th>Grafik</th><td>Grafikkarte mit DirectX 12 oder Vulkan</td></tr>
-          <tr><th>Speicher</th><td>etwa 120 MB, dazu deine Projekte</td></tr>
-          <tr><th>Internet</th><td>für die Installation und die Updates</td></tr>
-          <tr><th>Installiert nach</th><td><code>%LOCALAPPDATA%\Programs\WOLFSTUDIO</code></td></tr>
-          <tr><th>Entfernen</th><td>diesen Ordner und die beiden Verknüpfungen löschen. Deine Projekte in <code>Dokumente\WOLFSTUDIO</code> bleiben erhalten.</td></tr>
-        </table>
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label"><span class="n">04</span><span class="rule"></span>Technik</p>
+          <h2 class="h2">Was du<br><em>brauchst</em></h2>
+        </div>
       </div>
-      <div>
-        <h2>Neu in dieser Version</h2>
-        <p class="sub" id="notes-title">Versionshinweise</p>
-        <div class="notes-box" id="notes">Die Hinweise zur aktuellen Version erscheinen hier, sobald sie veröffentlicht ist.</div>
+      <div class="req">
+        <div class="stats two">
+          <div class="stat"><small>System</small><b>Windows 10 / 11</b><span>64 Bit</span></div>
+          <div class="stat"><small>Grafik</small><b>DirectX 12 oder Vulkan</b></div>
+          <div class="stat"><small>Speicher</small><b>etwa 120 MB</b><span>dazu deine Projekte</span></div>
+          <div class="stat"><small>Internet</small><b>für Installation und Updates</b></div>
+          <div class="stat"><small>Installiert nach</small><b><code>%LOCALAPPDATA%\Programs\WOLFSTUDIO</code></b></div>
+          <div class="stat"><small>Entfernen</small><b>Ordner + Verknüpfungen löschen</b><span>Projekte in <code>Dokumente\WOLFSTUDIO</code> bleiben.</span></div>
+        </div>
+        <div class="notes">
+          <small id="notes-title">Neu in dieser Version</small>
+          <div id="notes">Die Hinweise zur aktuellen Version erscheinen hier, sobald sie veröffentlicht ist.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="cta">
+        <h2 class="h2">Bereit für<br><em>dein Game?</em></h2>
+        <a class="btn btn-red" href="#download" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          Für Windows herunterladen
+        </a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">WOLFSTUDIO Engine · Diese Seite lädt keine Fremd-Schriften und setzt keine Cookies. Die Versionsangaben kommen von GitHub.</div>
+  <div class="wrap">
+    <a class="brand" href="https://wolfstudio-gamestechnologie.com/">
+      <img src="https://wolfstudio-gamestechnologie.com/assets/studio/wolfstudio-mark.webp" width="36" height="36" alt="">
+      <span><b>Wolf<span>Studio</span></b><small>Game &amp; Technologie</small></span>
+    </a>
+    <nav aria-label="Rechtliches und Links">
+      <a href="https://wolfstudio-gamestechnologie.com/">Hauptseite</a>
+      <a href="https://wolfstudio-gamestechnologie.com/impressum">Impressum</a>
+      <a href="https://wolfstudio-gamestechnologie.com/datenschutz">Datenschutz</a>
+      <a href="https://github.com/speedroleplay2026-png/wolfstudio/releases">Alle Versionen</a>
+    </nav>
+    <p class="fine">© 2026 WolfStudio · Engine &amp; Studio · Versionsangaben von GitHub · Schriften von Google Fonts</p>
+  </div>
 </footer>
 
 <script>
@@ -255,9 +393,11 @@
     return;
   }
   // The newest release's setup: the same link stays valid for every future version.
-  btn.href = "https://github.com/" + repo + "/releases/latest/download/WOLFSTUDIO-Setup.exe";
+  var setupUrl = "https://github.com/" + repo + "/releases/latest/download/WOLFSTUDIO-Setup.exe";
+  btn.href = setupUrl;
   btn.removeAttribute("aria-disabled");
   label.textContent = "Für Windows herunterladen";
+  document.querySelectorAll("[data-download]").forEach(function (a) { a.href = setupUrl; });
 
   fetch("https://api.github.com/repos/" + repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -270,11 +410,12 @@
       var strong = document.createElement("strong");
       strong.textContent = "Version " + version;
       meta.appendChild(strong);
-      meta.appendChild(document.createTextNode((date ? " vom " + date : "") + size + " · aktualisiert sich automatisch"));
-      document.getElementById("notes-title").textContent = "Version " + version + (date ? " · " + date : "");
+      meta.appendChild(document.createTextNode((date ? " · " + date : "") + size + " · kostenlos"));
+      document.getElementById("card-version").textContent = "WolfStudio Engine " + version;
+      document.getElementById("notes-title").textContent = "Neu in Version " + version + (date ? " · " + date : "");
       if (rel.body) document.getElementById("notes").textContent = rel.body;
     })
-    .catch(function () { /* offline or rate-limited: the button still works */ });
+    .catch(function () { /* offline or rate-limited: the buttons still work */ });
 })();
 </script>
 </body>
