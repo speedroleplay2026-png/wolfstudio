@@ -16,16 +16,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #07080c;
-    --card: #0c0d13;
+    --ink: #040406;
+    --card: #0b0b10;
     --muted: #11121b;
     --line: #ffffff17;
     --line-2: #ffffff24;
     --text: #fff;
-    --text-2: #9a9fba;
+    --text-2: #b4b8cc;
     --ember: #ff2d47;
     --ember-2: #c90f2b;
-    --glow: 0 0 50px rgba(255, 45, 71, .22);
+    --glow: 0 0 60px rgba(255, 45, 71, .45);
     --gradient: linear-gradient(135deg, #ff3b3f, #b4122c);
     --radius: 16px;
     --max: 1240px;
@@ -82,19 +82,19 @@
   .lead { color: var(--text-2); font-size: 17px; max-width: 34em; margin: 0 0 30px; }
 
   /* Hero */
-  .hero { position: relative; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 75% 10%, rgba(255, 45, 71, .10), transparent 60%), radial-gradient(ellipse 60% 50% at 0% 100%, rgba(195, 203, 255, .03), transparent 60%); }
+  .hero { position: relative; overflow: hidden; background: linear-gradient(90deg, rgba(4, 4, 6, .96) 0%, rgba(4, 4, 6, .82) 42%, rgba(4, 4, 6, .45) 100%), linear-gradient(0deg, var(--ink) 0%, transparent 35%), url("https://wolfstudio-gamestechnologie.com/assets/site/bg-city-red.webp") center / cover no-repeat, var(--ink); }
   .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; padding: 72px 0 150px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .meta { margin-top: 18px; font: 500 11px/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
   .meta strong { color: #fff; font-weight: 500; }
-  .frame { position: relative; border-radius: var(--radius); padding: 8px; background: rgba(10, 11, 17, .8); border: 1px solid var(--line); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9), 0 0 40px rgba(255, 45, 71, .12); }
+  .frame { position: relative; border-radius: var(--radius); padding: 8px; background: rgba(8, 8, 12, .85); border: 1px solid rgba(255, 45, 71, .35); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9), 0 0 50px rgba(255, 45, 71, .28); }
   .frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
   .release-card { position: absolute; right: -10px; bottom: -34px; display: flex; align-items: center; gap: 16px; padding: 14px 16px 14px 20px; border-radius: 14px; background: rgba(18, 20, 30, .92); border: 1px solid var(--line-2); backdrop-filter: blur(10px); text-decoration: none; }
   .release-card small { display: block; font: 500 10px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ember); margin-bottom: 6px; }
   .release-card b { font: 700 15px/1.2 var(--body); }
   .release-card .go { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; flex: none; }
   .release-card .go svg { width: 16px; height: 16px; }
-  .bigword { position: absolute; z-index: 1; left: 50%; bottom: -0.16em; transform: translateX(-50%); font: 800 clamp(44px, 11.2vw, 168px)/1 var(--display); letter-spacing: -.05em; white-space: nowrap; background: linear-gradient(90deg, #ff2d47 0%, #c90f2b 38%, #ffffff 62%, rgba(255, 255, 255, .25) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .09; pointer-events: none; user-select: none; }
+  .bigword { position: absolute; z-index: 1; left: 50%; bottom: -0.16em; transform: translateX(-50%); font: 800 clamp(44px, 11.2vw, 168px)/1 var(--display); letter-spacing: -.05em; white-space: nowrap; background: linear-gradient(90deg, #ff2d47 0%, #c90f2b 38%, #ffffff 62%, rgba(255, 255, 255, .25) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .14; pointer-events: none; user-select: none; }
   .steps-row { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0 0 26px; font: 500 10.5px/1.3 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--text-2); }
   .steps-row b { color: var(--ember); font-weight: 500; margin-right: 10px; }
 
@@ -110,8 +110,8 @@
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 44px; }
   .head p { color: var(--text-2); margin: 0; max-width: 30em; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: 0 10px 40px -10px rgba(0, 0, 0, .6); transition: border-color .2s ease, transform .2s ease; }
-  .card:hover { border-color: rgba(255, 45, 71, .45); transform: translateY(-2px); }
+  .card { position: relative; background: linear-gradient(180deg, rgba(255, 45, 71, .06), transparent 40%), var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: 0 10px 40px -10px rgba(0, 0, 0, .6); transition: border-color .2s ease, transform .2s ease; }
+  .card:hover { border-color: rgba(255, 45, 71, .6); transform: translateY(-2px); box-shadow: 0 10px 40px -10px rgba(255, 45, 71, .25); }
   .card .no { position: absolute; top: 24px; right: 24px; font: 500 11px/1 var(--mono); letter-spacing: .2em; color: var(--text-2); }
   .card .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 45, 71, .12); color: var(--ember); margin-bottom: 20px; }
   .card .ico svg { width: 22px; height: 22px; }
@@ -139,7 +139,7 @@
   .notes small { display: block; font: 500 10px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ember); margin-bottom: 14px; }
   .notes div { white-space: pre-line; color: #d9dcec; font-size: 15px; }
 
-  .cta { position: relative; overflow: hidden; border-radius: 24px; padding: 64px 48px; background: radial-gradient(ellipse 70% 120% at 100% 0%, rgba(255, 45, 71, .18), transparent 60%), var(--card); border: 1px solid var(--line-2); display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+  .cta { position: relative; overflow: hidden; border-radius: 24px; padding: 64px 48px; background: radial-gradient(ellipse 70% 120% at 100% 0%, rgba(255, 45, 71, .32), transparent 60%), var(--card); border: 1px solid var(--line-2); display: flex; justify-content: space-between; align-items: center; gap: 32px; }
   .cta .h2 { margin: 0; }
 
   footer { border-top: 1px solid var(--line); padding: 40px 0 48px; color: var(--text-2); font-size: 14px; }
